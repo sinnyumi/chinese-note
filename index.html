@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>미래엔 중국어 기말고사 학습 노트</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+    :root {
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-border: #dbeafe;
+      --text-main: #1e293b;
+      --text-sub: #64748b;
+      --border: #e2e8f0;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 20px 14px 44px;
+      word-break: keep-all;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* 상단 헤더 */
+    header {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .header-text h1 {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+
+    .header-text p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    /* 상단 탭 & 학습 도구 바 */
+    .control-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 8px 15px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .study-tools {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      background-color: var(--bg-card);
+      border: 1px solid #cbd5e1;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .tool-btn:hover {
+      background-color: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .tool-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* 단원 카드 */
+    .tab-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      width: 100%;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .lesson-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lesson-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .lesson-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background-color: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lesson-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+
+    .lesson-scope {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--primary);
+      background-color: var(--primary-soft);
+      padding: 4px 12px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    h3:first-of-type {
+      margin-top: 2px;
+    }
+
+    .sub-guide {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-sub);
+    }
+
+    .zh {
+      font-family: 'Noto Sans SC', 'Noto Sans KR', sans-serif;
+      font-weight: 500;
+      font-size: 1.1em;
+      color: #0f172a;
+    }
+
+    .py {
+      font-family: Arial, 'Noto Sans KR', sans-serif;
+      color: #475569;
+      font-size: 0.98rem;
+    }
+
+    /* 한자 위 + 한어병음 아래 스택 */
+    .ruby-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.28;
+      margin: 0 2px;
+    }
+
+    .ruby-stack .zh {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .ruby-stack .py {
+      font-size: 0.86rem;
+      color: #475569;
+    }
+
+    /* 가리기 대상 */
+    .blank {
+      font-weight: inherit;
+      color: inherit;
+      border-radius: 4px;
+      transition: all 0.15s;
+    }
+
+    .blank.normal-weight {
+      font-weight: 400;
+    }
+
+    body.hide-blank .blank,
+    body.hide-blank .chip-zh {
+      color: transparent !important;
+      background-color: #e2e8f0;
+      padding: 0 5px;
+      border-radius: 4px;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    body.hide-blank .blank:hover,
+    body.hide-blank .blank.revealed,
+    body.hide-blank .chip-zh:hover,
+    body.hide-blank .chip-zh.revealed {
+      color: #0f172a !important;
+      background-color: #f1f5f9;
+    }
+
+    body.hide-meaning .meaning,
+    body.hide-meaning .chip-kr {
+      color: transparent !important;
+      background-color: #f1f5f9;
+      border-radius: 4px;
+      padding: 0 4px;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    body.hide-meaning .meaning:hover,
+    body.hide-meaning .meaning.revealed,
+    body.hide-meaning .chip-kr:hover,
+    body.hide-meaning .chip-kr.revealed {
+      color: var(--text-sub) !important;
+      background-color: transparent;
+    }
+
+    /* 본문 대화 말풍선 (본문 1 / 본문 2 각각 분리) */
+    .dialogue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .dialogue {
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .dialogue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 8px;
+    }
+
+    .dialogue-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .line {
+      display: flex;
+      gap: 10px;
+      padding: 9px 2px;
+      border-bottom: 1px solid #eef2f6;
+      align-items: flex-start;
+    }
+
+    .line:last-child {
+      border-bottom: none;
+    }
+
+    .line-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .speaker-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      background-color: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 99px;
+      min-width: 48px;
+      text-align: center;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .meaning {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      display: inline-block;
+      margin-top: 3px;
+    }
+
+    /* 클릭 가능한 문법 단어 */
+    .gram-word {
+      cursor: pointer;
+      border-radius: 5px;
+      padding: 1px 4px;
+      margin: 0 1px;
+      transition: background-color 0.15s;
+      display: inline-block;
+    }
+
+    .gram-word:hover {
+      background-color: #dbeafe;
+    }
+
+    .gram-word.active {
+      background-color: #2563eb;
+      color: #ffffff !important;
+    }
+
+    body.hide-blank .gram-word.blank:hover {
+      background-color: #dbeafe;
+    }
+
+    /* 단어 클릭 시 나오는 말풍선 설명 팝오버 */
+    .popover-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.25);
+      z-index: 999;
+      display: none;
+    }
+
+    .grammar-popover {
+      position: fixed;
+      z-index: 1000;
+      max-width: 390px;
+      width: calc(100vw - 28px);
+      background-color: #ffffff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      display: none;
+      animation: popFade 0.15s ease-out;
+    }
+
+    @keyframes popFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .popover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 8px;
+    }
+
+    .popover-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .popover-close {
+      background: #f1f5f9;
+      border: none;
+      border-radius: 99px;
+      width: 28px;
+      height: 28px;
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .popover-body {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .pop-example {
+      margin-top: 8px;
+      padding: 9px 11px;
+      background-color: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .pop-measure-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pop-measure-item {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    /* 핵심 정리 네모 칸 그리드 */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .summary-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background-color: #ffffff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .box-head {
+      background-color: var(--primary-soft);
+      border-bottom: 1px solid var(--primary-border);
+      padding: 10px 15px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    
+    .star-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #b45309;
+      background-color: #fef3c7;
+      border: 1px solid #fde68a;
+      padding: 2px 9px;
+      border-radius: 99px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .box-body {
+      padding: 15px 16px;
+      font-size: 0.92rem;
+    }
+
+    /* 5칸 고정 그리드 */
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    /* 4칸 고정 그리드 */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    /* 요일 1줄 가로 배치 */
+    .week-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr)) 1.55fr;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background-color: #f8fafc;
+      border-radius: 10px;
+      padding: 9px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .chip-zh {
+      font-family: 'Noto Sans SC', 'Noto Sans KR', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .chip-py {
+      font-family: Arial, 'Noto Sans KR', sans-serif;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .chip-kr {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-top: 1px;
+    }
+
+    /* 가계도(가족도) + 친구 분리 레이아웃 */
+    .family-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .family-tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .tree-level {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .tree-siblings {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .tree-connector {
+      width: 2px;
+      height: 14px;
+      background-color: #cbd5e1;
+      margin: -6px auto;
+    }
+
+    .tree-branch {
+      width: 76%;
+      max-width: 520px;
+      height: 12px;
+      border-top: 2px solid #cbd5e1;
+      border-left: 2px solid #cbd5e1;
+      border-right: 2px solid #cbd5e1;
+      border-radius: 6px 6px 0 0;
+      margin: -4px auto -6px;
+    }
+
+    .tree-node {
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      border-radius: 12px;
+      padding: 8px 12px;
+      min-width: 96px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .tree-siblings .tree-node {
+      min-width: 0;
+      padding: 8px 4px;
+    }
+
+    .tree-node.me {
+      background-color: var(--primary-soft);
+      border-color: #93c5fd;
+    }
+
+    .friend-separate {
+      width: 100%;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* 학교급 병합 카드 */
+    .school-layout {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .school-merge-box {
+      border: 1.5px solid #93c5fd;
+      background-color: var(--primary-soft);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .school-merge-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .school-merge-bottom {
+      background-color: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 6px 10px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 한 줄씩 리스트 */
+    .clean-list {
+      list-style: none;
+    }
+
+    .clean-list li {
+      padding: 7px 0 7px 14px;
+      position: relative;
+      font-size: 0.92rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .clean-list li:last-child {
+      border-bottom: none;
+    }
+
+    .clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* 분수 색칠 시계 카드 */
+    .clock-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .clock-card {
+      border: 1px solid var(--border);
+      background-color: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .clock-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background-color: var(--primary-soft);
+      padding: 2px 10px;
+      border-radius: 99px;
+    }
+
+    /* 하루 일과표 타임라인 */
+    .timeline-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .timeline-card {
+      border: 1px solid var(--border);
+      background-color: #f8fafc;
+      border-radius: 12px;
+      padding: 11px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .timeline-step {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--primary);
+      background-color: var(--primary-soft);
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+
+    /* 음식 카테고리 묶음 카드 */
+    .food-category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .food-group {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background-color: #f8fafc;
+    }
+
+    .food-group-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .food-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 4px;
+      border-bottom: 1px dashed #e2e8f0;
+      gap: 8px;
+    }
+
+    .food-item:last-child {
+      border-bottom: none;
+    }
+
+    /* 양사 카드 안의 구분된 내부 네모 칸 */
+    .measure-card {
+      border: 1px solid var(--border);
+      background-color: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .measure-inner-box {
+      width: 100%;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 6px;
+      text-align: center;
+      margin-top: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* 문화 카드 그리드 */
+    .culture-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .culture-item {
+      border: 1px solid var(--border);
+      background-color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .culture-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0f172a;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .culture-date {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--primary);
+      background-color: var(--primary-soft);
+      padding: 2px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .culture-desc {
+      font-size: 0.89rem;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    .culture-point {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    /* 미니 표 */
+    table.mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    table.mini-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 6px;
+      text-align: left;
+    }
+
+    table.mini-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .hint-text {
+      font-size: 0.83rem;
+      color: var(--text-sub);
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    /* ==================== 태블릿(아이패드 등) 반응형 (769px ~ 1024px) ==================== */
+    @media (max-width: 1024px) and (min-width: 761px) {
+      body {
+        padding: 18px 16px 36px;
+      }
+      .tab-panel {
+        padding: 22px 22px;
+      }
+      .week-row {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .week-row .chip:last-child {
+        grid-column: span 2;
+      }
+    }
+
+    /* ==================== 핸드폰 반응형 (~ 760px) ==================== */
+    @media (max-width: 760px) {
+      body {
+        padding: 14px 10px 32px;
+      }
+
+      header {
+        padding: 16px 18px;
+        border-radius: 14px;
+      }
+
+      .header-text h1 {
+        font-size: 1.18rem;
+      }
+
+      .header-text p {
+        font-size: 0.82rem;
+      }
+
+      header svg {
+        width: 52px;
+        height: 46px;
+        flex-shrink: 0;
+      }
+
+      .control-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .study-tools {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+      }
+
+      .tool-btn {
+        text-align: center;
+        padding: 8px 6px;
+        font-size: 0.8rem;
+      }
+
+      .tab-panel {
+        padding: 18px 14px;
+        border-radius: 14px;
+      }
+
+      .lesson-title {
+        font-size: 1.08rem;
+      }
+
+      .dialogue-grid,
+      .food-category-grid,
+      .school-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .dialogue {
+        padding: 12px 13px;
+      }
+
+      .box-body {
+        padding: 12px;
+      }
+
+      .grid-5 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .grid-4,
+      .clock-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .week-row {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+
+      .week-row .chip:last-child {
+        grid-column: span 2;
+      }
+
+      .timeline-row {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .tree-siblings {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .tree-branch {
+        width: 82%;
+      }
+
+      .grammar-popover {
+        left: 14px !important;
+        right: 14px !important;
+        top: auto !important;
+        bottom: 16px !important;
+        max-width: none;
+        width: auto;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .grid-5 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .timeline-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .study-tools {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* 본문 대화: 한자 위 / 병음 아래, 굵기 모두 동일(400) */
+    .dialogue .line-text > div:first-child {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .dialogue .zh,
+    .dialogue .py,
+    .dialogue .blank,
+    .dialogue .gram-word,
+    .dialogue .meaning {
+      font-weight: 400;
+    }
+    .dialogue .zh { display: block; font-size: 1.1rem; }
+    .dialogue .py { display: block; font-size: 0.95rem; }
+    .dialogue .gram-word { border-bottom: none; text-decoration: underline dashed #93c5fd 1.5px; text-underline-offset: 4px; background-clip: content-box; }
+    .mini-table .zh, .mini-table .py { display: block; font-weight: 400; }
+    .mini-table .py { font-size: 0.88rem; }
+    .pop-measure-item .zh { font-size: 0.98rem; }
+    .pop-measure-item .py { font-size: 0.8rem; }
+    .pop-measure-item .meaning { font-size: 0.8rem; }
+    .ex-point { color: #b45309; font-weight: 700; }
+    /* 글자 간격은 좁게, 터치 영역은 넓게 */
+    .dialogue .gram-word { padding: 0 2px; margin: 0; position: relative; cursor: pointer; }
+    .dialogue .gram-word::after { content: ''; position: absolute; inset: -9px -5px; }
+    @media (max-width: 760px) {
+      .ex-table tr, .ex-table td { display: block; width: 100% !important; }
+      .ex-table td { border-bottom: none; padding: 6px 4px 0; }
+      .ex-table tr { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+      .ex-table tr:last-child { border-bottom: none; }
+      .ex-table .meaning { margin-top: 0; }
+      .dialogue .zh { font-size: 1.05rem; }
+      .dialogue .py { font-size: 0.9rem; }
+    }
+    .tab-btn { text-decoration: none; display: inline-block; }
+    .gram-word { cursor: default; }
+    .dialogue .gram-word::after { display: none; }
+    details.gn { margin-top: 6px; background: #fff; border: 1px solid #bfdbfe; border-radius: 8px; }
+    details.gn summary { cursor: pointer; padding: 8px 10px; font-size: 0.84rem; font-weight: 700; color: var(--primary); list-style: none; }
+    details.gn summary::-webkit-details-marker { display: none; }
+    details.gn summary::before { content: '▸ '; }
+    details.gn[open] summary::before { content: '▾ '; }
+    .gn-item { padding: 8px 10px; border-top: 1px dashed #e2e8f0; }
+    .gn-title { font-size: 0.86rem; font-weight: 700; color: var(--primary); margin-bottom: 2px; }
+    .gn-desc { font-size: 0.86rem; line-height: 1.6; }
+    .gn-desc .zh { display: inline; }
+    .tg { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
+    label.tool-btn { display: inline-block; text-align: center; user-select: none; }
+    #hb:checked ~ .container label[for="hb"], #hm:checked ~ .container label[for="hm"] { background: #0f172a; color: #fff; border-color: #0f172a; }
+    /* 해석 가리기 (누르고 있는 동안 잠깐 보임) */
+    #hm:checked ~ .container .meaning, #hm:checked ~ .container .chip-kr {
+      color: transparent !important; background-color: #f1f5f9; border-radius: 4px; padding: 0 4px; user-select: none; }
+    #hm:checked ~ .container .meaning:active, #hm:checked ~ .container .chip-kr:active {
+      color: var(--text-sub) !important; background-color: transparent; }
+    /* 중요 표현 가리기 */
+    #hb:checked ~ .container .blank {
+      color: transparent !important; background-color: #e2e8f0; padding: 0 5px; border-radius: 4px; user-select: none; }
+    #hb:checked ~ .container .blank:active {
+      color: #0f172a !important; background-color: #f1f5f9; }
+    label.rv { cursor: pointer; display: inline-block; -webkit-tap-highlight-color: transparent; }
+    label.rv.blk { display: block; }
+    label.rv .rvc { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
+    #hm:checked ~ .container label.rv .rvc:checked + .meaning,
+    #hm:checked ~ .container label.rv .rvc:checked + .chip-kr {
+      color: var(--text-sub) !important; background-color: transparent; padding: 0; }
+    details.gn { margin-top: 4px; border-color: #dbeafe; }
+    details.gn summary { padding: 4px 8px; font-size: 0.74rem; font-weight: 500; }
+    .gn-item { padding: 6px 8px; }
+    .gn-title { font-size: 0.78rem; }
+    .gn-desc { font-size: 0.8rem; line-height: 1.5; }
+    #hb:checked ~ .container label.rv .rvc:checked + .blank,
+    #hb:checked ~ .container label.rv .rvc:checked + .chip-zh {
+      color: #0f172a !important; background-color: transparent; padding: 0; }
+    /* 글씨 크기 조정: 화자 이름은 작게, 병음·해석은 크게 */
+    .speaker-badge { font-size: 0.68rem; min-width: 38px; padding: 1px 6px; margin-top: 5px; }
+    .dialogue .zh { font-size: 1.15rem; }
+    .dialogue .py { font-size: 1rem; }
+    .meaning { font-size: 0.96rem; }
+    .chip-py { font-size: 0.95rem; }
+    .chip-kr { font-size: 0.9rem; }
+    .chip-zh { font-size: 1.1rem; }
+    .box-body, table.mini-table, .clean-list li { font-size: 0.97rem; }
+    .mini-table .py, .ex-table .py { font-size: 0.95rem; }
+    .culture-desc { font-size: 0.94rem; }
+    .gn-desc, .gn-title { font-size: 0.86rem; }
+    .week-row .chip-py { font-size: 0.82rem; }
+    .week-row .chip-zh { font-size: 1rem; }
+    .timeline-card .chip-py, .timeline-card .chip-kr { font-size: 0.86rem; }
+    /* 해석 가리기 추가 대상: 시각 태그, 명절 제목 */
+    #hm:checked ~ .container label.rv .rvc:not(:checked) + .hm-hide { color: transparent !important; background-color: #e2e8f0; user-select: none; }
+    #hm:checked ~ .container label.rv .rvc:not(:checked) + .title-hide { background-color: #e2e8f0; border-radius: 6px; padding: 2px 8px; user-select: none; }
+    #hm:checked ~ .container label.rv .rvc:not(:checked) + .title-hide > * { opacity: 0; }
+    .culture-title > label.rv { max-width: 100%; }
+    /* 양사 카드: 카드를 탭하면 양사가 나타남 (해석 가리기 켠 상태) */
+    label.mq { cursor: pointer; }
+    .mqc { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
+    .mq .mw { color: var(--primary); font-weight: 700; }
+    #hm:checked ~ .container .mq .mqc:not(:checked) ~ .mw,
+    #hm:checked ~ .container .mq .mqc:not(:checked) ~ * .mw {
+      color: transparent !important; background-color: #e2e8f0; border-radius: 4px; padding: 0 2px; user-select: none; }
+    .mq .measure-inner-box .zh, .mq .measure-inner-box .py, .mq .measure-inner-box .meaning { white-space: nowrap; }
+    @media (max-width: 480px) { .mq .measure-inner-box .py { font-size: 0.74rem !important; } .mq .measure-inner-box .zh { font-size: 0.92rem !important; } .mq .measure-inner-box .meaning { font-size: 0.76rem !important; } }
+    #hm:checked ~ .container .mq .meaning { color: var(--text-sub) !important; background-color: transparent; padding: 0; }
+    /* 来一碗 문법 설명 안의 양사 4가지: 예문을 한 줄로 */
+    .gn-desc .measure-card { padding: 8px 4px; }
+    .gn-desc .measure-inner-box { padding: 6px 2px; }
+    .gn-desc .measure-inner-box .zh { font-size: 0.82rem !important; white-space: nowrap; }
+    .gn-desc .measure-inner-box .py { font-size: 0.68rem !important; white-space: nowrap; }
+    .gn-desc .measure-inner-box .meaning { font-size: 0.72rem !important; white-space: nowrap; }
+    /* 대화문 발음 듣기 버튼 */
+    .line .spk { order: 3; flex-shrink: 0; width: 34px; height: 34px; margin-top: 2px; border-radius: 50%; border: 1px solid #cbd5e1; background: #ffffff; font-size: 1rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .line .spk:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .line .spk.on { background: var(--primary); border-color: var(--primary); }
+    /* 한자 칩 탭 발음 / 양사 카드 작은 버튼 */
+    .chip-zh.sp { cursor: pointer; }
+    .chip-zh.sp.on { color: var(--primary); }
+    /* 어휘·표현 발음 듣기 버튼 (한자 카드 구석에 작게) */
+    .spk3 { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; margin: 0 0 0 4px; padding: 0; border-radius: 50%; border: 1px solid #cbd5e1; background: #ffffff; font-size: 0.5rem; line-height: 1; cursor: pointer; vertical-align: middle; flex-shrink: 0; }
+    .chip, .tree-node, .clock-card, .timeline-card { position: relative; }
+    .chip > .spk3, .tree-node > .spk3, .clock-card > .spk3, .timeline-card > .spk3 { position: absolute; top: 3px; right: 3px; margin: 0; }
+    .spk3:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .spk3.on { background: var(--primary); border-color: var(--primary); }
+    label.mq { position: relative; }
+    .spk2 { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid #cbd5e1; background: #ffffff; font-size: 0.72rem; line-height: 1; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .spk2.on { background: var(--primary); border-color: var(--primary); }
+    /* 양사 4가지 설명(來 설명 안): 한 줄 가로 카드로 넓게 */
+    .gn-desc .pop-measure-grid { grid-template-columns: 1fr; gap: 8px; }
+    .gn-desc .measure-card { display: grid; grid-template-columns: 78px 1fr; grid-template-areas: "zh box" "py box"; column-gap: 10px; row-gap: 2px; align-items: center; justify-items: center; padding: 10px 10px; }
+    .gn-desc .measure-card .chip-zh { grid-area: zh; align-self: end; }
+    .gn-desc .measure-card .chip-py { grid-area: py; align-self: start; white-space: nowrap; }
+    .gn-desc .measure-card .measure-inner-box { grid-area: box; padding: 8px 6px; margin-top: 0; }
+    .gn-desc .measure-inner-box .zh { font-size: 0.95rem !important; }
+    .gn-desc .measure-inner-box .py { font-size: 0.78rem !important; }
+    .gn-desc .measure-inner-box .meaning { font-size: 0.78rem !important; }
+    /* 해석 가리기: 학교 문화 핵심어 */
+    #hm:checked ~ .container label.rv .rvc:not(:checked) + .hm-hide { padding: 0 3px; border-radius: 4px; }
+  </style>
+</head>
+<body id="top">
+  <input type="checkbox" id="hm" class="tg" aria-hidden="true">
+  <div class="container">
+    <header>
+      <div class="header-text">
+        <h1>미래엔 중국어 기말고사 학습 노트</h1>
+        <p>제2과(본문 2) · 제3과(본문 1·2) · 제4과(본문 1·2) · 제7과(본문 1·2) · ★중요도</p>
+      </div>
+      <!-- 판다 학습 일러스트 -->
+      <svg width="64" height="56" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="16" cy="14" r="7" fill="#1E293B"/>
+        <circle cx="48" cy="14" r="7" fill="#1E293B"/>
+        <ellipse cx="32" cy="30" rx="22" ry="19" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+        <ellipse cx="23" cy="28" rx="5.5" ry="6.5" transform="rotate(-15 23 28)" fill="#1E293B"/>
+        <ellipse cx="41" cy="28" rx="5.5" ry="6.5" transform="rotate(15 41 28)" fill="#1E293B"/>
+        <circle cx="24" cy="27" r="2" fill="#FFFFFF"/>
+        <circle cx="40" cy="27" r="2" fill="#FFFFFF"/>
+        <ellipse cx="32" cy="34" rx="3" ry="2" fill="#1E293B"/>
+        <path d="M28 38C29.5 40 34.5 40 36 38" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+        <rect x="18" y="42" width="28" height="11" rx="2" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+        <line x1="32" y1="42" x2="32" y2="53" stroke="#2563EB" stroke-width="2"/>
+      </svg>
+    </header>
+
+    <!-- 상단 탭 및 암기 도구 -->
+    <div class="control-bar">
+      <nav class="tabs" role="tablist">
+        <a class="tab-btn" href="#top">맨 위로</a>
+        <a class="tab-btn" href="#lesson2">제2과 (국적)</a>
+        <a class="tab-btn" href="#lesson3">제3과 (가족·나이)</a>
+        <a class="tab-btn" href="#lesson4">제4과 (날짜·시각)</a>
+        <a class="tab-btn" href="#lesson7">제7과 (음식·경험)</a>
+      </nav>
+
+      <div class="study-tools">
+        <label for="hm" class="tool-btn">해석 가리기</label>
+      </div>
+</div>
+
+    <!-- ==================== 제2과 ==================== -->
+    <section id="lesson2" class="tab-panel active" data-lesson>
+      <div class="lesson-header">
+        <div class="lesson-title-wrap">
+          <div class="lesson-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3.6 9h16.8M3.6 15h16.8"/>
+              <path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/>
+            </svg>
+          </div>
+          <div class="lesson-title">제2과. <span class="zh">他是韩国人。</span> <span class="py">(Tā shì Hánguó rén.)</span></div>
+        </div>
+        <div class="lesson-scope">본문 2</div>
+      </div>
+
+      <h3>
+        <span>본문 대화</span>
+        <span class="sub-guide">.</span>
+      </h3>
+      <div class="dialogue">
+        <div class="dialogue-header">
+          <span class="dialogue-label">본문 2 — 국적 묻고 답하기</span>
+          <span class="star-badge">★★</span>
+        </div>
+        <div class="line">
+          <span class="speaker-badge">웨이</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+          <div class="line-text">
+            <div>
+              <span class="zh">他是<span class="gram-word" data-title="의문사 哪 (nǎ, 어느)" data-desc="어느 나라 사람인지 국적을 물을 때 명사(国 guó, 나라) 앞에 씁니다.<div class='pop-example'><span class='ruby-stack'><span class='zh'>你是哪国人？</span><span class='py'>Nǐ shì nǎ guó rén?</span></span><div class='meaning'>너는 어느 나라 사람이니?</div></div>">哪</span>国人？</span>
+              <span class="py">(Tā shì nǎ guó rén?)</span>
+            </div>
+            <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">그는 어느 나라 사람이니?</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">의문사 哪 (nǎ, 어느)</div><div class="gn-desc">어느 나라 사람인지 국적을 물을 때 명사(国 guó, 나라) 앞에 씁니다.<div class='pop-example'><span class='ruby-stack'><span class='zh'>你是哪国人？</span><span class='py'>Nǐ shì nǎ guó rén?</span></span><label class="rv blk"><input type="checkbox" class="rvc"><div class='meaning'>너는 어느 나라 사람이니?</div></label></div></div></div></details>
+          </div>
+        </div>
+
+        <div class="line">
+          <span class="speaker-badge">희망</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+          <div class="line-text">
+            <div>
+              <span class="zh">他<span class="gram-word" data-title="동사 是 (shì, ~이다)" data-desc="설명이나 판단을 나타낼 때 사용하며, 뒤에 '나라 이름 + 人(rén)'을 붙여 국적을 말합니다.">是</span>韩国人。</span>
+              <span class="py">(Tā shì Hánguó rén.)</span>
+            </div>
+            <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">그는 한국인이야.</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">동사 是 (shì, ~이다)</div><div class="gn-desc">설명이나 판단을 나타낼 때 사용하며, 뒤에 '나라 이름 + 人(rén)'을 붙여 국적을 말합니다.</div></div></details>
+          </div>
+        </div>
+
+        <div class="line">
+          <span class="speaker-badge">웨이</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+          <div class="line-text">
+            <div>
+              <span class="zh">她<span class="gram-word" data-title="부사 也 (yě, ~도, 또한)" data-desc="주어(她 tā) 뒤, 술어(是 shì, ~이다) 앞에 놓여 '~도, 또한'이라는 뜻을 나타냅니다.">也</span>是韩国人<span class="gram-word" data-title="의문조사 吗 (ma, ~입니까?)" data-desc="평서문 맨 끝에 붙이면 의문문이 됩니다.">吗</span>？</span>
+              <span class="py">(Tā yě shì Hánguó rén ma?)</span>
+            </div>
+            <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">그녀도 한국인이니?</div></label>
+              <details class="gn"><summary>문법 설명 보기 (2)</summary><div class="gn-item"><div class="gn-title">부사 也 (yě, ~도, 또한)</div><div class="gn-desc">주어(她 tā) 뒤, 술어(是 shì, ~이다) 앞에 놓여 '~도, 또한'이라는 뜻을 나타냅니다.</div></div><div class="gn-item"><div class="gn-title">의문조사 吗 (ma, ~입니까?)</div><div class="gn-desc">평서문 맨 끝에 붙이면 '네/아니요'로 답하는 의문문이 됩니다.</div></div></details>
+          </div>
+        </div>
+
+        <div class="line">
+          <span class="speaker-badge">희망</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+          <div class="line-text">
+            <div>
+              <span class="zh"><span class="gram-word" data-title="긍정 · 부정 대답 (是 shì / 不是 bú shì)" data-desc="是(shì)와 不是(bú shì)를 단독으로 쓰면 각각 '네', '아니요'라는 대답이 됩니다.">不是</span>，她是中国人。</span>
+              <span class="py">(Bú shì, tā shì Zhōngguó rén.)</span>
+            </div>
+            <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">아니, 그녀는 중국인이야.</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">긍정 · 부정 대답 (是 shì / 不是 bú shì)</div><div class="gn-desc">是(shì)와 不是(bú shì)를 단독으로 쓰면 각각 '네', '아니요'라는 대답이 됩니다.</div></div></details>
+          </div>
+        </div>
+      </div>
+
+      <h3>핵심 정리</h3>
+      <div class="summary-grid">
+        <div class="summary-box">
+          <div class="box-head">
+            <span>세계 여러 나라 이름</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="box-body">
+            <div class="grid-5">
+              <div class="chip"><span class="chip-zh">韩国</span><span class="chip-py">Hánguó</span><button type="button" class="spk3" data-say="韩国" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">한국</span></label></div>
+              <div class="chip"><span class="chip-zh">中国</span><span class="chip-py">Zhōngguó</span><button type="button" class="spk3" data-say="中国" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">중국</span></label></div>
+              <div class="chip"><span class="chip-zh">美国</span><span class="chip-py">Měiguó</span><button type="button" class="spk3" data-say="美国" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">미국</span></label></div>
+              <div class="chip"><span class="chip-zh">日本</span><span class="chip-py">Rìběn</span><button type="button" class="spk3" data-say="日本" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">일본</span></label></div>
+              <div class="chip"><span class="chip-zh">印度</span><span class="chip-py">Yìndù</span><button type="button" class="spk3" data-say="印度" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">인도</span></label></div>
+              <div class="chip"><span class="chip-zh">意大利</span><span class="chip-py">Yìdàlì</span><button type="button" class="spk3" data-say="意大利" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">이탈리아</span></label></div>
+              <div class="chip"><span class="chip-zh">加拿大</span><span class="chip-py">Jiānádà</span><button type="button" class="spk3" data-say="加拿大" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">캐나다</span></label></div>
+              <div class="chip"><span class="chip-zh">西班牙</span><span class="chip-py">Xībānyá</span><button type="button" class="spk3" data-say="西班牙" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">스페인</span></label></div>
+              <div class="chip"><span class="chip-zh">澳大利亚</span><span class="chip-py">Àodàlìyà</span><button type="button" class="spk3" data-say="澳大利亚" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">오스트레일리아</span></label></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 제3과 ==================== -->
+    <section id="lesson3" class="tab-panel active" data-lesson style="margin-top: 18px;">
+      <div class="lesson-header">
+        <div class="lesson-title-wrap">
+          <div class="lesson-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2">
+              <path d="M3 10.5L12 3l9 7.5"/>
+              <path d="M5 9.5V20h14V9.5"/>
+              <circle cx="12" cy="13" r="2.2"/>
+              <path d="M8.5 19c.5-2 2-3 3.5-3s3 1 3.5 3"/>
+            </svg>
+          </div>
+          <div class="lesson-title">제3과. <span class="zh">这是谁？</span> <span class="py">(Zhè shì shéi?)</span></div>
+        </div>
+        <div class="lesson-scope">본문 1 · 본문 2 · 학교생활</div>
+      </div>
+
+      <h3>
+        <span>본문 대화</span>
+        <span class="sub-guide"></span>
+      </h3>
+      <div class="dialogue-grid">
+        <div class="dialogue">
+          <div class="dialogue-header">
+            <span class="dialogue-label">본문 1 — 가족 소개와 나이</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="line">
+            <span class="speaker-badge">태양</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh"><span class="gram-word" data-title="지시대명사 这 (zhè, 이 사람/이것)" data-desc="가까이 있는 사람이나 사물을 가리킬 때 씁니다.">这</span>是<span class="gram-word" data-title="의문대명사 谁 (shéi, 누구)" data-desc="사람이 누구인지 물을 때 사용합니다.">谁</span>？</span>
+                <span class="py">(Zhè shì shéi?)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">이 사람은 누구니?</div></label>
+              <details class="gn"><summary>문법 설명 보기 (2)</summary><div class="gn-item"><div class="gn-title">지시대명사 这 (zhè, 이 사람/이것)</div><div class="gn-desc">가까이 있는 사람이나 사물을 가리킬 때 씁니다. (멀리 있는 대상은 那 nà, 저것)</div></div><div class="gn-item"><div class="gn-title">의문대명사 谁 (shéi, 누구)</div><div class="gn-desc">사람이 누구인지 물을 때 사용합니다.</div></div></details>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">메이리</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">这是我哥哥。</span>
+                <span class="py">(Zhè shì wǒ gēge.)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">이 사람은 내 오빠야.</div></label>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">태양</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">他今年<span class="gram-word" data-title="의문부사 多 (duō, 얼마나)" data-desc="多大(duō dà)는 나이를 묻는 표현이에요.">多</span>大？</span>
+                <span class="py">(Tā jīnnián duō dà?)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">그는 올해 몇 살이니?</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">의문부사 多 (duō, 얼마나)</div><div class="gn-desc">多大(duō dà)는 나이를 묻는 표현이에요.</div></div></details>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">메이리</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">二十岁。</span>
+                <span class="py">(Èrshí suì.)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">스무 살이야.</div></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialogue">
+          <div class="dialogue-header">
+            <span class="dialogue-label">본문 2 — 형제자매와 학년</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="line">
+            <span class="speaker-badge">웨이</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">你<span class="gram-word" data-title="동사 有 (yǒu, ~가 있다)" data-desc="'(가지고) 있다'라는 뜻으로 소유나 가족 관계를 나타냅니다.">有</span>妹妹吗？</span>
+                <span class="py">(Nǐ yǒu mèimei ma?)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">너는 여동생이 있니?</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">동사 有 (yǒu, ~가 있다)</div><div class="gn-desc">'(가지고) 있다'라는 뜻으로 소유나 가족 관계를 나타냅니다.</div></div></details>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">희망</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh"><span class="gram-word" data-title="有(yǒu)의 부정형 没有 (méiyǒu, 없다)" data-desc="동사 有(yǒu, 있다)의 부정은 반드시 没有(méiyǒu)를 씁니다.">没有</span>，<span class="gram-word" data-title="수량과 양사 个 (ge, 개 · 명)" data-desc="个(ge)는 사람이나 사물을 세는 단위입니다.<br>개수를 셀 때 '2'는 两(liǎng)을 씁니다.<div class='pop-example'><span class='ruby-stack'><span class='zh'>两个妹妹</span><span class='py'>liǎng ge mèimei</span></span><div class='meaning'>여동생 두 명</div></div>">只有一个</span>姐姐。</span>
+                <span class="py">(Méiyǒu, zhǐ yǒu yí ge jiějie.)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">없어, 언니만 한 명 있어.</div></label>
+              <details class="gn"><summary>문법 설명 보기 (2)</summary><div class="gn-item"><div class="gn-title">有(yǒu)의 부정형 没有 (méiyǒu, 없다)</div><div class="gn-desc">동사 有(yǒu, 있다)의 부정은 반드시 没有(méiyǒu)를 씁니다.</div></div><div class="gn-item"><div class="gn-title">수량과 양사 个 (ge, 개 · 명)</div><div class="gn-desc">个(ge)는 사람이나 사물을 세는 단위로, 수사 뒤에 쓰이면 경성(ge)으로 읽습니다.<br>또한 개수를 셀 때 '2'는 两(liǎng)을 씁니다.<div class='pop-example'><span class='ruby-stack'><span class='zh'>两个妹妹</span><span class='py'>liǎng ge mèimei</span></span><label class="rv blk"><input type="checkbox" class="rvc"><div class='meaning'>여동생 두 명</div></label></div></div></div></details>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">웨이</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">她<span class="gram-word" data-title="동사 上 (shàng, ~에 다니다)" data-desc="학교나 학년 앞에 쓰여 '학교(학년)에 다니다'라는 뜻을 나타냅니다.">上</span>几年级？</span>
+                <span class="py">(Tā shàng jǐ niánjí?)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">그녀는 몇 학년에 다니니?</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">동사 上 (shàng, ~에 다니다)</div><div class="gn-desc">학교나 학년 앞에 쓰여 '학교(학년)에 다니다'라는 뜻을 나타냅니다.</div></div></details>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">희망</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">高中三年级。</span>
+                <span class="py">(Gāozhōng sān niánjí.)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">고등학교 3학년이야.</div></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>핵심 정리</h3>
+      <div class="summary-grid">
+        <!-- 1. 가족도 -->
+        <div class="summary-box">
+          <div class="box-head">
+            <span>1. 한눈에 보는 가족도</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="box-body">
+            <div class="family-wrapper">
+              <div class="family-tree">
+                <div class="tree-level">
+                  <div class="tree-node">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 20c1-4 13-4 14 0"/><path d="M9 5c1-1.5 5-1.5 6 0"/></svg>
+                    <span class="chip-zh">爷爷</span><span class="chip-py">yéye</span><button type="button" class="spk3" data-say="爷爷" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">할아버지</span></label>
+                  </div>
+                  <div class="tree-node">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><circle cx="12" cy="3.5" r="1.5"/><path d="M5 20c1-4 13-4 14 0"/></svg>
+                    <span class="chip-zh">奶奶</span><span class="chip-py">nǎinai</span><button type="button" class="spk3" data-say="奶奶" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">할머니</span></label>
+                  </div>
+                </div>
+                <div class="tree-connector"></div>
+                <div class="tree-level">
+                  <div class="tree-node">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 20c1-4 13-4 14 0"/></svg>
+                    <span class="chip-zh">爸爸</span><span class="chip-py">bàba</span><button type="button" class="spk3" data-say="爸爸" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">아빠</span></label>
+                  </div>
+                  <div class="tree-node">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M7 7c0-3 10-3 10 0v3"/><path d="M5 20c1-4 13-4 14 0"/></svg>
+                    <span class="chip-zh">妈妈</span><span class="chip-py">māma</span><button type="button" class="spk3" data-say="妈妈" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">엄마</span></label>
+                  </div>
+                </div>
+                <div class="tree-branch"></div>
+                <div class="tree-siblings">
+                  <div class="tree-node">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.8"><circle cx="12" cy="8" r="3.8"/><path d="M6 20c1-3.5 11-3.5 12 0"/></svg>
+                    <span class="chip-zh">哥哥</span><span class="chip-py">gēge</span><button type="button" class="spk3" data-say="哥哥" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">오빠 · 형</span></label>
+                  </div>
+                  <div class="tree-node">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.8"><circle cx="12" cy="8" r="3.8"/><path d="M8 6l-2 5M16 6l2 5"/><path d="M6 20c1-3.5 11-3.5 12 0"/></svg>
+                    <span class="chip-zh">姐姐</span><span class="chip-py">jiějie</span><button type="button" class="spk3" data-say="姐姐" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">언니 · 누나</span></label>
+                  </div>
+                  <div class="tree-node me">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><circle cx="12" cy="8" r="3.8"/><path d="M6 20c1-3.5 11-3.5 12 0"/></svg>
+                    <span class="chip-zh">我</span><span class="chip-py">wǒ</span><button type="button" class="spk3" data-say="我" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">나</span></label>
+                  </div>
+                  <div class="tree-node">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.8"><circle cx="12" cy="9" r="3.2"/><path d="M7 20c1-3 9-3 10 0"/></svg>
+                    <span class="chip-zh">弟弟</span><span class="chip-py">dìdi</span><button type="button" class="spk3" data-say="弟弟" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">남동생</span></label>
+                  </div>
+                  <div class="tree-node">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.8"><circle cx="12" cy="9" r="3.2"/><circle cx="8" cy="7" r="1.2"/><circle cx="16" cy="7" r="1.2"/><path d="M7 20c1-3 9-3 10 0"/></svg>
+                    <span class="chip-zh">妹妹</span><span class="chip-py">mèimei</span><button type="button" class="spk3" data-say="妹妹" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">여동생</span></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="friend-separate">
+                <span style="font-size: 0.85rem; font-weight: 700; color: #475569;">가족 외 호칭</span>
+                <div class="tree-node" style="flex-direction: column; gap: 2px; padding: 8px 20px;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M4 19c1-3 9-3 10 0"/><path d="M13 19c.5-2 6-2 7 0"/></svg>
+                  <div class="ruby-stack">
+                    <span class="zh">朋友</span>
+                    <span class="py">péngyou</span>
+                  </div>
+                  <label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">친구</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="box-head">
+            <span>2. 연령대별 나이 묻기</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="box-body">
+            <table class="mini-table">
+              <tr>
+                <td style="width: 42%;">어린아이 (10세 이하)</td>
+                <td><span class="zh">你几岁？</span> <span class="py">(Nǐ jǐ suì?)</span><button type="button" class="spk3" data-say="你几岁？" aria-label="발음 듣기">🔊</button></td>
+              </tr>
+              <tr>
+                <td>또래 · 젊은 사람</td>
+                <td><span class="zh">你多大？</span> <span class="py">(Nǐ duō dà?)</span><button type="button" class="spk3" data-say="你多大？" aria-label="발음 듣기">🔊</button></td>
+              </tr>
+              <tr>
+                <td>어른 · 연장자</td>
+                <td><span class="zh">您多大年纪？</span> <span class="py">(Nín duō dà niánjì?)</span><button type="button" class="spk3" data-say="您多大年纪？" aria-label="발음 듣기">🔊</button></td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        
+
+        <div class="summary-box">
+          <div class="box-head">
+            <span>3. 우리 학교 이름 중국어로 말하기</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="box-body">
+            <div style="text-align:center;margin-bottom:12px;">
+              <div class="zh" style="font-size:1.25rem;">大田生活科学高中</div>
+              <div class="py">Dàtián Shēnghuó Kēxué Gāozhōng</div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">대전생활과학고등학교</div></label>
+            </div>
+            <table class="mini-table ex-table" style="margin-top:10px;">
+              <tr><td style="width:58%;"><span class="zh">我上大田生活科学高中。</span><span class="py">Wǒ shàng Dàtián Shēnghuó Kēxué Gāozhōng.</span></td><td><label class="rv"><input type="checkbox" class="rvc"><span class="meaning">나는 대전생활과학고등학교에 다닌다.</span></label></td></tr>
+              </table>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="box-head">
+            <span>4. 학교급 구분</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="box-body">
+            <div class="school-layout">
+              <div class="chip">
+                <span class="chip-zh">小学</span>
+                <span class="chip-py">xiǎoxué</span><button type="button" class="spk3" data-say="小学" aria-label="발음 듣기">🔊</button>
+                <label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">초등학교</span></label>
+              </div>
+
+              <!-- 중학교 + 고등학교 합친 모양 -->
+              <div class="school-merge-box">
+                <div class="school-merge-top">
+                  <div class="chip" style="background:#ffffff;">
+                    <span class="chip-zh">初中</span>
+                    <span class="chip-py">chūzhōng</span><button type="button" class="spk3" data-say="初中" aria-label="발음 듣기">🔊</button>
+                    <label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">중학교</span></label>
+                  </div>
+                  <div class="chip" style="background:#ffffff;">
+                    <span class="chip-zh">高中</span>
+                    <span class="chip-py">gāozhōng</span><button type="button" class="spk3" data-say="高中" aria-label="발음 듣기">🔊</button>
+                    <label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">고등학교</span></label>
+                  </div>
+                </div>
+                <div class="school-merge-bottom">
+                  <div class="ruby-stack">
+                    <span class="zh">中学</span>
+                    <span class="py">zhōngxué</span>
+                  </div><button type="button" class="spk3" data-say="中学" aria-label="발음 듣기">🔊</button>
+                  <span style="font-size: 0.82rem; color: #1e3a8a; font-weight: 500;">중 · 고등학교 통합 명칭</span>
+                </div>
+              </div>
+
+              <div class="chip">
+                <span class="chip-zh">大学</span>
+                <span class="chip-py">dàxué</span><button type="button" class="spk3" data-say="大学" aria-label="발음 듣기">🔊</button>
+                <label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">대학교</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="box-head">
+            <span>5. 문화 — 학교생활</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="box-body">
+            <ul class="clean-list">
+              <li>새 학년은 <label class="rv"><input type="checkbox" class="rvc"><span class="hm-hide">9월</span></label>에 시작한다.</li>
+              <li>일반적으로 1학년부터 3학년까지 <label class="rv"><input type="checkbox" class="rvc"><span class="hm-hide">학급 친구들</span></label>과 <label class="rv"><input type="checkbox" class="rvc"><span class="hm-hide">담임선생님</span></label>이 바뀌지 않는다.</li>
+              <li>점심 식사 후에 <label class="rv"><input type="checkbox" class="rvc"><span class="hm-hide">낮잠 시간</span></label>이 있다.</li>
+              <li>수업 시간 사이에 운동장에서 <label class="rv"><input type="checkbox" class="rvc"><span class="hm-hide">체조</span></label>를 하거나 교실에서 <label class="rv"><input type="checkbox" class="rvc"><span class="hm-hide">눈 보호 체조</span></label>를 한다.</li>
+              <li>주로 활동하기 편한 <label class="rv"><input type="checkbox" class="rvc"><span class="hm-hide">체육복</span></label>을 교복으로 입는다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 제4과 ==================== -->
+    <section id="lesson4" class="tab-panel active" data-lesson style="margin-top: 18px;">
+      <div class="lesson-header">
+        <div class="lesson-title-wrap">
+          <div class="lesson-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3.5 2"/>
+            </svg>
+          </div>
+          <div class="lesson-title">제4과. <span class="zh">现在几点？</span> <span class="py">(Xiànzài jǐ diǎn?)</span></div>
+        </div>
+        <div class="lesson-scope">본문 1 · 본문 2 · 명절</div>
+      </div>
+
+      <h3>
+        <span>본문 대화</span>
+        <span class="sub-guide"></span>
+      </h3>
+      <div class="dialogue-grid">
+        <div class="dialogue">
+          <div class="dialogue-header">
+            <span class="dialogue-label">본문 1 — 생일과 요일</span>
+          </div>
+          <div class="line">
+            <span class="speaker-badge">메이리</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">你的生日是<span class="gram-word" data-title="날짜 묻기 几月几号 (jǐ yuè jǐ hào)" data-desc="''일'은 말할 때 号(hào), 글로 쓸 때는 日(rì)를 사용합니다.">几月几号</span>？</span>
+                <span class="py">(Nǐ de shēngrì shì jǐ yuè jǐ hào?)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">너의 생일은 몇 월 며칠이니?</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">날짜 묻기 几月几号 (jǐ yuè jǐ hào)</div><div class="gn-desc">'월'은 月(yuè), '일'은 말할 때 号(hào), 글로 쓸 때는 日(rì)를 사용합니다.</div></div></details>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">태양</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">五月十号。</span>
+                <span class="py">(Wǔ yuè shí hào.)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">5월 10일이야.</div></label>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">메이리</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh"><span class="gram-word" data-title="요일 묻기 星期几 (xīngqī jǐ)" data-desc="星期(xīngqī) 뒤에 의문사 几(jǐ)를 붙여 무슨 요일인지 묻습니다.">星期几</span>？</span>
+                <span class="py">(Xīngqī jǐ?)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">무슨 요일이니?</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">요일 묻기 星期几 (xīngqī jǐ)</div><div class="gn-desc">星期(xīngqī) 뒤에 의문사 几(jǐ)를 붙여 무슨 요일인지 묻습니다.</div></div></details>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">태양</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh"><span class="gram-word" data-title="요일 말하기 · 일요일 주의" data-desc="<div><strong>월~토요일</strong><br>星期(xīngqī) + 숫자 1~6<br>예) 星期四 xīngqīsì (목요일)</div><div class='pop-example' style='text-align:left'><strong>일요일은 예외!</strong><br>✕ 星期七 xīngqīqī<br>○ 星期天 xīngqītiān<br>○ 星期日 xīngqīrì</div>">星期四</span>。</span>
+                <span class="py">(Xīngqīsì.)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">목요일이야.</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">요일 말하기 · 일요일 주의</div><div class="gn-desc"><div><strong>월~토요일</strong><br>星期(xīngqī) + 숫자 1~6<br>예) 星期四 xīngqīsì (목요일)</div><div class='pop-example' style='text-align:left'><strong>일요일은 예외!</strong><br>✕ 星期七 xīngqīqī<br>○ 星期天 xīngqītiān<br>○ 星期日 xīngqīrì</div></div></div></details>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialogue">
+          <div class="dialogue-header">
+            <span class="dialogue-label">본문 2 — 현재 시각과 등교</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="line">
+            <span class="speaker-badge">엄마</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">现在<span class="gram-word" data-title="시각 묻기 几点 (jǐ diǎn)" data-desc="시각을 물을 때 几点(jǐ diǎn)을 씁니다. 대답할 때 <strong>2시는 两点(liǎng diǎn)</strong>이지만, <strong>20분은 二十分(èrshí fēn)</strong>이라고 읽습니다.<div class='pop-example'><span class='ruby-stack'><span class='zh'>现在两点二十分。</span><span class='py'>Xiànzài liǎng diǎn èrshí fēn.</span></span><div class='meaning'>지금은 2시 20분이다.</div></div>">几点</span>？</span>
+                <span class="py">(Xiànzài jǐ diǎn?)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">지금 몇 시니?</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">시각 묻기 几点 (jǐ diǎn)</div><div class="gn-desc">시각을 물을 때 几点(jǐ diǎn)을 씁니다. 대답할 때 <strong>2시는 两点(liǎng diǎn)</strong>이지만, <strong>20분은 二十分(èrshí fēn)</strong>이라고 읽습니다.<div class='pop-example'><span class='ruby-stack'><span class='zh'>现在两点二十分。</span><span class='py'>Xiànzài liǎng diǎn èrshí fēn.</span></span><label class="rv blk"><input type="checkbox" class="rvc"><div class='meaning'>지금은 2시 20분이다.</div></label></div></div></div></details>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">웨이</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">七<span class="gram-word" data-title="시각 단위 点 (diǎn) · 分 (fēn) · 差 (chà)" data-desc="'시'는 点(diǎn), '분'은 分(fēn)을 씁니다.<br><strong>~시 ~분 전:</strong> <strong>差(chà) + ~분 + ~시</strong> 순서로 말합니다.<div class='pop-example'><span class='ruby-stack'><span class='zh'>差十分六点</span><span class='py'>chà shí fēn liù diǎn</span></span><div class='meaning'>6시 10분 전 (= 5시 50분)</div></div>">点</span>十分。</span>
+                <span class="py">(Qī diǎn shí fēn.)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">7시 10분이야.</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">시각 단위 点 (diǎn) · 分 (fēn) · 差 (chà)</div><div class="gn-desc">'시'는 点(diǎn), '분'은 分(fēn)을 씁니다.<br><strong>~시 ~분 전:</strong> <strong>差(chà) + ~분 + ~시</strong> 순서로 말합니다.<div class='pop-example'><span class='ruby-stack'><span class='zh'>差十分六点</span><span class='py'>chà shí fēn liù diǎn</span></span><label class="rv blk"><input type="checkbox" class="rvc"><div class='meaning'>6시 10분 전 (= 5시 50분)</div></label></div></div></div></details>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">엄마</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">你几点上学？</span>
+                <span class="py">(Nǐ jǐ diǎn shàngxué?)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">너는 몇 시에 등교하니?</div></label>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">웨이</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">七点<span class="gram-word" data-title="30분 표현 半 (bàn)" data-desc="30분은 三十分(sānshí fēn) 또는 半(bàn)으로 표현합니다.">半</span>。</span>
+                <span class="py">(Qī diǎn bàn.)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">7시 반이야.</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">30분 표현 半 (bàn)</div><div class="gn-desc">30분은 三十分(sānshí fēn) 또는 半(bàn)으로 표현합니다.</div></div></details>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>핵심 정리</h3>
+      <div class="summary-grid">
+        <!-- 1. 요일 한 줄 + 날짜 시점 -->
+        <div class="summary-box">
+          <div class="box-head">
+            <span>1. 요일 정리</span>
+            <span class="star-badge">★★</span>
+          </div>
+          <div class="box-body">
+            <div class="week-row" style="margin-bottom: 12px;">
+              <div class="chip"><span class="chip-zh">星期一</span><span class="chip-py">xīngqīyī</span><button type="button" class="spk3" data-say="星期一" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">월요일</span></label></div>
+              <div class="chip"><span class="chip-zh">星期二</span><span class="chip-py">xīngqī'èr</span><button type="button" class="spk3" data-say="星期二" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">화요일</span></label></div>
+              <div class="chip"><span class="chip-zh">星期三</span><span class="chip-py">xīngqīsān</span><button type="button" class="spk3" data-say="星期三" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">수요일</span></label></div>
+              <div class="chip"><span class="chip-zh">星期四</span><span class="chip-py">xīngqīsì</span><button type="button" class="spk3" data-say="星期四" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">목요일</span></label></div>
+              <div class="chip"><span class="chip-zh">星期五</span><span class="chip-py">xīngqīwǔ</span><button type="button" class="spk3" data-say="星期五" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">금요일</span></label></div>
+              <div class="chip"><span class="chip-zh">星期六</span><span class="chip-py">xīngqīliù</span><button type="button" class="spk3" data-say="星期六" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">토요일</span></label></div>
+              <div class="chip" style="background-color: var(--primary-soft); border-color: var(--primary-border);">
+                <span class="chip-zh">星期天 · 星期日</span><span class="chip-py">xīngqītiān · xīngqīrì</span><button type="button" class="spk3" data-say="星期天 · 星期日" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">일요일</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="box-head">
+            <span>2. 날짜 시점 (그저께~모레)</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="box-body">
+            <div class="grid-5">
+              <div class="chip"><span class="chip-zh">前天</span><span class="chip-py">qiántiān</span><button type="button" class="spk3" data-say="前天" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">그저께</span></label></div>
+              <div class="chip"><span class="chip-zh">昨天</span><span class="chip-py">zuótiān</span><button type="button" class="spk3" data-say="昨天" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">어제</span></label></div>
+              <div class="chip"><span class="chip-zh">今天</span><span class="chip-py">jīntiān</span><button type="button" class="spk3" data-say="今天" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">오늘</span></label></div>
+              <div class="chip"><span class="chip-zh">明天</span><span class="chip-py">míngtiān</span><button type="button" class="spk3" data-say="明天" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">내일</span></label></div>
+              <div class="chip"><span class="chip-zh">后天</span><span class="chip-py">hòutiān</span><button type="button" class="spk3" data-say="后天" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">모레</span></label></div>
+            </div>
+          </div>
+        </div>
+
+        
+
+        <!-- 분수 색칠 시계 -->
+        <div class="summary-box">
+          <div class="box-head">
+            <span>3. 시계 색칠 조각으로 보는 분(分 fēn) 표현</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="box-body">
+            <div class="clock-grid">
+              <div class="clock-card">
+                <label class="rv"><input type="checkbox" class="rvc"><span class="clock-tag hm-hide">15분</span></label>
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                  <path d="M32 32 L32 4 A28 28 0 0 1 60 32 Z" fill="#93c5fd"/>
+                  <circle cx="32" cy="32" r="28" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                  <line x1="32" y1="4" x2="32" y2="60" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="4" y1="32" x2="60" y2="32" stroke="#e2e8f0" stroke-width="1"/>
+                </svg>
+                <span class="chip-zh">一刻</span>
+                <span class="chip-py">yí kè</span><button type="button" class="spk3" data-say="一刻" aria-label="발음 듣기">🔊</button>
+              </div>
+
+              <div class="clock-card">
+                <label class="rv"><input type="checkbox" class="rvc"><span class="clock-tag hm-hide">30분</span></label>
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                  <path d="M32 32 L32 4 A28 28 0 0 1 32 60 Z" fill="#93c5fd"/>
+                  <circle cx="32" cy="32" r="28" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                  <line x1="32" y1="4" x2="32" y2="60" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="4" y1="32" x2="60" y2="32" stroke="#e2e8f0" stroke-width="1"/>
+                </svg>
+                <span class="chip-zh">半</span>
+                <span class="chip-py">bàn</span><button type="button" class="spk3" data-say="半" aria-label="발음 듣기">🔊</button>
+              </div>
+
+              <div class="clock-card">
+                <label class="rv"><input type="checkbox" class="rvc"><span class="clock-tag hm-hide">45분</span></label>
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                  <path d="M32 32 L32 4 A28 28 0 1 1 4 32 Z" fill="#93c5fd"/>
+                  <circle cx="32" cy="32" r="28" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                  <line x1="32" y1="4" x2="32" y2="60" stroke="#e2e8f0" stroke-width="1"/>
+                  <line x1="4" y1="32" x2="60" y2="32" stroke="#e2e8f0" stroke-width="1"/>
+                </svg>
+                <span class="chip-zh">三刻</span>
+                <span class="chip-py">sān kè</span><button type="button" class="spk3" data-say="三刻" aria-label="발음 듣기">🔊</button>
+              </div>
+
+              <div class="clock-card">
+                <label class="rv"><input type="checkbox" class="rvc"><span class="clock-tag hm-hide">6시 10분 전</span></label>
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="28" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+                  <path d="M32 32 L7.8 18 A28 28 0 0 1 32 4 Z" fill="#2563eb"/>
+                  <circle cx="32" cy="32" r="28" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                </svg>
+                <span class="chip-zh">差十分六点</span>
+                <span class="chip-py">chà shí fēn liù diǎn</span><button type="button" class="spk3" data-say="差十分六点" aria-label="발음 듣기">🔊</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 하루 일과표 타임라인 -->
+        <div class="summary-box">
+          <div class="box-head">
+            <span>4. 하루 일과표 (주어 + 시간 + 동작 어순)</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="box-body">
+            <div class="timeline-row">
+              <div class="timeline-card">
+                <span class="timeline-step">1. 아침 기상</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/></svg>
+                <span class="chip-zh">起床</span><span class="chip-py">qǐchuáng</span><button type="button" class="spk3" data-say="起床" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">기상하다</span></label>
+              </div>
+              <div class="timeline-card">
+                <span class="timeline-step">2. 학교 등교</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.8"><rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+                <span class="chip-zh">上学</span><span class="chip-py">shàngxué</span><button type="button" class="spk3" data-say="上学" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">등교하다</span></label>
+              </div>
+              <div class="timeline-card">
+                <span class="timeline-step">3. 교실 수업</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M12 5v14"/></svg>
+                <span class="chip-zh">上课</span><span class="chip-py">shàngkè</span><button type="button" class="spk3" data-say="上课" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">수업하다</span></label>
+              </div>
+              <div class="timeline-card">
+                <span class="timeline-step">4. 하교 귀가</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/></svg>
+                <span class="chip-zh">回家</span><span class="chip-py">huí jiā</span><button type="button" class="spk3" data-say="回家" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">귀가하다</span></label>
+              </div>
+              <div class="timeline-card">
+                <span class="timeline-step">5. 저녁 식사</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M7 5l4 5M14 5l-2 5"/></svg>
+                <span class="chip-zh">吃饭</span><span class="chip-py">chī fàn</span><button type="button" class="spk3" data-say="吃饭" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">밥 먹다</span></label>
+              </div>
+              <div class="timeline-card">
+                <span class="timeline-step">6. 밤 취침</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.8"><path d="M15 4a7 7 0 1 0 5 11.9A7 7 0 0 1 15 4z"/></svg>
+                <span class="chip-zh">睡觉</span><span class="chip-py">shuìjiào</span><button type="button" class="spk3" data-say="睡觉" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">잠자다</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 교과서 문화 전체 정리 -->
+        <div class="summary-box">
+          <div class="box-head">
+            <span>5. 문화 — 명절과 기념일 (유래/음식 중요!)</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="box-body">
+            <div class="culture-grid">
+              <div class="culture-item">
+                <div class="culture-title">
+                  <label class="rv"><input type="checkbox" class="rvc"><div class="title-hide" style="display:flex; align-items:center; gap:6px;">
+                    <div class="ruby-stack"><span class="zh">春节</span><span class="py">Chūnjié</span></div>
+                    <span style="font-size:0.86rem; color:var(--text-sub);">춘절</span>
+                  </div></label>
+                  <span class="culture-date">음력 1월 1일</span>
+                </div>
+                <div class="culture-desc">
+                  중국의 가장 큰 명절로, 폭죽을 터뜨리며 세뱃돈을 붉은 봉투(
+                  <span class="ruby-stack"><span class="zh">红包</span><span class="py">hóngbāo</span></span>
+                  )로 준다.
+                  <div class="culture-point">· 먹는 음식: 만두(<span class="ruby-stack"><span class="zh">饺子</span><span class="py">jiǎozi</span></span>)</div>
+                </div>
+              </div>
+
+              <div class="culture-item">
+                <div class="culture-title">
+                  <label class="rv"><input type="checkbox" class="rvc"><div class="title-hide" style="display:flex; align-items:center; gap:6px;">
+                    <div class="ruby-stack"><span class="zh">端午节</span><span class="py">Duānwǔjié</span></div>
+                    <span style="font-size:0.86rem; color:var(--text-sub);">단오절</span>
+                  </div></label>
+                  <span class="culture-date">음력 5월 5일</span>
+                </div>
+                <div class="culture-desc">
+                  <strong>유래:</strong> 굴원을 추모하기 위해 시작되었으며 용선 경기를 한다.
+                  <div class="culture-point">· 먹는 음식: 대나무 잎에 싼 찹쌀밥(<span class="ruby-stack"><span class="zh">粽子</span><span class="py">zòngzi</span></span>)</div>
+                </div>
+              </div>
+
+              <div class="culture-item">
+                <div class="culture-title">
+                  <label class="rv"><input type="checkbox" class="rvc"><div class="title-hide" style="display:flex; align-items:center; gap:6px;">
+                    <div class="ruby-stack"><span class="zh">中秋节</span><span class="py">Zhōngqiūjié</span></div>
+                    <span style="font-size:0.86rem; color:var(--text-sub);">중추절</span>
+                  </div></label>
+                  <span class="culture-date">음력 8월 15일</span>
+                </div>
+                <div class="culture-desc">
+                  <strong>유래:</strong> 선단을 먹고 달로 올라간 <strong>항아</strong> 전설이 전해지며, 달구경을 한다.
+                  <div class="culture-point">· 먹는 음식: 보름달 모양의 월병(<span class="ruby-stack"><span class="zh">月饼</span><span class="py">yuèbǐng</span></span>)</div>
+                </div>
+              </div>
+
+              <div class="culture-item">
+                <div class="culture-title">
+                  <label class="rv"><input type="checkbox" class="rvc"><div class="title-hide" style="display:flex; align-items:center; gap:6px;">
+                    <div class="ruby-stack"><span class="zh">劳动节</span><span class="py">Láodòngjié</span></div>
+                    <span style="font-size:0.86rem; color:var(--text-sub);">노동절</span>
+                  </div></label>
+                  <span class="culture-date">양력 5월 1일</span>
+                </div>
+                <div class="culture-desc">
+                  근로자의 날로 3~5일간 연휴를 보내며 국내외 여행을 즐긴다.
+                </div>
+              </div>
+
+              <div class="culture-item">
+                <div class="culture-title">
+                  <label class="rv"><input type="checkbox" class="rvc"><div class="title-hide" style="display:flex; align-items:center; gap:6px;">
+                    <div class="ruby-stack"><span class="zh">国庆节</span><span class="py">Guóqìngjié</span></div>
+                    <span style="font-size:0.86rem; color:var(--text-sub);">국경절</span>
+                  </div></label>
+                  <span class="culture-date">양력 10월 1일</span>
+                </div>
+                <div class="culture-desc">
+                  <strong>유래:</strong> 중화인민공화국 건국 기념일로 일주일 정도 연휴를 보내며 천안문(
+                  <span class="ruby-stack"><span class="zh">天安门</span><span class="py">Tiān'ānmén</span></span>
+                  ) 주변에서 기념행사가 열린다.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 제7과 ==================== -->
+    <section id="lesson7" class="tab-panel active" data-lesson style="margin-top: 18px;">
+      <div class="lesson-header">
+        <div class="lesson-title-wrap">
+          <div class="lesson-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2">
+              <path d="M4 11h16a8 8 0 0 1-16 0z"/>
+              <path d="M6 6h12M6 8.5h12"/>
+              <path d="M9 19h6"/>
+            </svg>
+          </div>
+          <div class="lesson-title">제7과. <span class="zh">您要点什么？</span> <span class="py">(Nín yào diǎn shénme?)</span></div>
+        </div>
+        <div class="lesson-scope">본문 1 · 본문 2 · 식사 문화</div>
+      </div>
+
+      <h3>
+        <span>본문 대화</span>
+        <span class="sub-guide"></span>
+      </h3>
+      <div class="dialogue-grid">
+        <div class="dialogue">
+          <div class="dialogue-header">
+            <span class="dialogue-label">본문 1 — 음식 주문과 결제</span>
+            <span class="star-badge">★★★</span>
+          </div>
+          <div class="line">
+            <span class="speaker-badge">점원</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">您<span class="gram-word" data-title="조동사 要 (yào, ~하려고 하다)" data-desc="동사 앞에 쓰여 의지를 나타내며, 단독 동사로 쓰이면 '원하다, 필요하다'라는 뜻이 됩니다.">要</span><span class="gram-word" data-title="동사 点 (diǎn, 주문하다)" data-desc="음식점 등에서 메뉴를 주문할 때 쓰는 동사입니다.">点</span>什么？</span>
+                <span class="py">(Nín yào diǎn shénme?)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">무엇을 주문하시겠습니까?</div></label>
+              <details class="gn"><summary>문법 설명 보기 (2)</summary><div class="gn-item"><div class="gn-title">조동사 要 (yào, ~하려고 하다)</div><div class="gn-desc">동사 앞에 쓰여 의지를 나타내며, 단독 동사로 쓰이면 '원하다, 필요하다'라는 뜻이 됩니다.</div></div><div class="gn-item"><div class="gn-title">동사 点 (diǎn, 주문하다)</div><div class="gn-desc">음식점 등에서 메뉴를 주문할 때 쓰는 동사입니다.</div></div></details>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">태양</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh"><span class="gram-word" data-title="주문 동사 来 (lái, ~을 주다)" data-desc="음식을 주문할 때 구체적인 동사를 대신해 '~을 주다, 가져오다'라는 뜻으로 씁니다. (来 lái + 수사 + 양사 + 명사)">来</span>一<span class="gram-word" data-title="음식별 양사 4가지 (수사 + 양사 + 명사)" data-desc="음식의 종류에 따라 알맞은 양사를 사용합니다.<div class='pop-measure-grid'><div class='pop-measure-item'><div class='ruby-stack'><span class='zh'>碗</span><span class='py'>wǎn (그릇)</span></div><div class='zh'>一碗牛肉面</div><div class='py'>yì wǎn niúròumiàn</div><div class='meaning'>우육면 한 그릇</div></div><div class='pop-measure-item'><div class='ruby-stack'><span class='zh'>只</span><span class='py'>zhī (마리)</span></div><div class='zh'>一只烤鸭</div><div class='py'>yì zhī kǎoyā</div><div class='meaning'>오리구이 한 마리</div></div><div class='pop-measure-item'><div class='ruby-stack'><span class='zh'>杯</span><span class='py'>bēi (잔)</span></div><div class='zh'>三杯可乐</div><div class='py'>sān bēi kělè</div><div class='meaning'>콜라 세 잔</div></div><div class='pop-measure-item'><div class='ruby-stack'><span class='zh'>个</span><span class='py'>ge (개)</span></div><div class='zh'>两个包子</div><div class='py'>liǎng ge bāozi</div><div class='meaning'>빠오즈 두 개</div></div></div>">碗</span>牛肉面。</span>
+                <span class="py">(Lái yì wǎn niúròumiàn.)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">우육면 한 그릇 주세요.</div></label>
+              <details class="gn"><summary>문법 설명 보기 (2)</summary><div class="gn-item"><div class="gn-title">주문 동사 来 (lái, ~을 주다)</div><div class="gn-desc">음식을 주문할 때 구체적인 동사를 대신해 '~을 주다, 가져오다'라는 뜻으로 씁니다. (来 lái + 수사 + 양사 + 명사)</div></div><div class="gn-item"><div class="gn-title">음식별 양사 4가지 (수사 + 양사 + 명사)</div><div class="gn-desc">음식의 종류에 따라 알맞은 양사를 사용합니다.<div class='pop-measure-grid'><div class="measure-card"><span class="chip-zh">碗</span><span class="chip-py">wǎn · 그릇</span><div class="measure-inner-box"><div class="zh" style="font-size:0.98rem;">一碗牛肉面</div><div class="py" style="font-size:0.84rem;">yì wǎn niúròumiàn</div><label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning" style="font-size:0.82rem;">우육면 한 그릇</div></label></div></div><div class="measure-card"><span class="chip-zh">只</span><span class="chip-py">zhī · 마리</span><div class="measure-inner-box"><div class="zh" style="font-size:0.98rem;">一只烤鸭</div><div class="py" style="font-size:0.84rem;">yì zhī kǎoyā</div><label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning" style="font-size:0.82rem;">오리구이 한 마리</div></label></div></div><div class="measure-card"><span class="chip-zh">杯</span><span class="chip-py">bēi · 잔, 컵</span><div class="measure-inner-box"><div class="zh" style="font-size:0.98rem;">三杯可乐</div><div class="py" style="font-size:0.84rem;">sān bēi kělè</div><label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning" style="font-size:0.82rem;">콜라 세 잔</div></label></div></div><div class="measure-card"><span class="chip-zh">个</span><span class="chip-py">ge · 개</span><div class="measure-inner-box"><div class="zh" style="font-size:0.98rem;">两个包子</div><div class="py" style="font-size:0.84rem;">liǎng ge bāozi</div><label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning" style="font-size:0.82rem;">빠오즈 두 개</div></label></div></div></div></div></div></details>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">점원</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">在这儿吃<span class="gram-word" data-title="선택 의문문 还是 (háishi, 아니면)" data-desc="A와 B 둘 중 선택할지 물을 때 'A + 还是(háishi) + B' 형태로 씁니다.<br><strong>주의:</strong> 이미 선택 의문문이므로 문장 끝에 <strong>吗(ma)를 넣지 않습니다.</strong>">还是</span>带走？</span>
+                <span class="py">(Zài zhèr chī háishi dài zǒu?)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">여기서 드시나요, 아니면 포장해 가시나요?</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">선택 의문문 还是 (háishi, 아니면)</div><div class="gn-desc">A와 B 둘 중 어느 것을 선택할지 물을 때 'A + 还是(háishi) + B' 형태로 씁니다.<br><strong>주의:</strong> 이미 선택 의문문이므로 문장 끝에 <strong>吗(ma)를 넣지 않습니다.</strong></div></div></details>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">태양</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">带走，我<span class="gram-word" data-title="扫一下二维码 (sǎo yíxià èrwéimǎ)" data-desc="扫(sǎo, 스캔하다) + 一下(yíxià, 좀 ~하다) + 二维码(èrwéimǎ, QR코드)로, 모바일 결제 시 QR코드를 스캔한다는 표현입니다.">扫一下二维码</span>。</span>
+                <span class="py">(Dài zǒu, wǒ sǎo yíxià èrwéimǎ.)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">포장할게요, 제가 QR코드 좀 스캔할게요.</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">扫一下二维码 (sǎo yíxià èrwéimǎ)</div><div class="gn-desc">扫(sǎo, 스캔하다) + 一下(yíxià, 좀 ~하다) + 二维码(èrwéimǎ, QR코드)로, 모바일 결제 시 QR코드를 스캔한다는 표현입니다.</div></div></details>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialogue">
+          <div class="dialogue-header">
+            <span class="dialogue-label">본문 2 — 경험 묻기와 맛 표현</span>
+            <span class="star-badge">★★</span>
+          </div>
+          <div class="line">
+            <span class="speaker-badge">웨이</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh">你以前<span class="gram-word" data-title="과거 경험 吃过 (chīguo, 먹어 본 적 있다)" data-desc="동사 뒤에 过(guo)를 붙여 '~한 적이 있다'는 과거의 경험을 나타냅니다.<div class='pop-example'><span class='ruby-stack'><span class='zh'>我去过中国。</span><span class='py'>Wǒ qùguo Zhōngguó.</span></span><div class='meaning'>나는 중국에 가 본 적이 있다.</div></div>">吃过</span>火锅吗？</span>
+                <span class="py">(Nǐ yǐqián chīguo huǒguō ma?)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">너는 예전에 훠궈를 먹어 본 적이 있니?</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">과거 경험 吃过 (chīguo, 먹어 본 적 있다)</div><div class="gn-desc">동사 뒤에 过(guo)를 붙여 '~한 적이 있다'는 과거의 경험을 나타냅니다.<div class='pop-example'><span class='ruby-stack'><span class='zh'>我去过中国。</span><span class='py'>Wǒ qùguo Zhōngguó.</span></span><label class="rv blk"><input type="checkbox" class="rvc"><div class='meaning'>나는 중국에 가 본 적이 있다.</div></label></div></div></div></details>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">희망</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh"><span class="gram-word" data-title="경험의 부정 没吃过 (méi chīguo)" data-desc="과거 경험의 부정은 <strong>没(méi) + 동사 + 过(guo)</strong> 형태로 씁니다.<br><strong>주의:</strong> <strong>不(bù)로 부정하지 않습니다.</strong><div class='pop-example'><span class='ruby-stack'><span class='zh'>我没去过中国。</span><span class='py'>Wǒ méi qùguo Zhōngguó.</span></span><div class='meaning'>나는 중국에 가 본 적이 없다.</div></div>">没吃过</span>。味道<span class="gram-word" data-title="의문사 怎么样 (zěnmeyàng, 어때?)" data-desc="성질이나 상황, 맛 등을 물을 때 문장 끝에 쓰는 의문사입니다.">怎么样</span>？</span>
+                <span class="py">(Méi chīguo. Wèidao zěnmeyàng?)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">안 먹어 봤어. 맛은 어때?</div></label>
+              <details class="gn"><summary>문법 설명 보기 (2)</summary><div class="gn-item"><div class="gn-title">경험의 부정 没吃过 (méi chīguo)</div><div class="gn-desc">과거 경험의 부정은 <strong>没(méi) + 동사 + 过(guo)</strong> 형태로 씁니다.<br><strong>주의:</strong> <strong>不(bù)로 부정하지 않습니다.</strong><div class='pop-example'><span class='ruby-stack'><span class='zh'>我没去过中国。</span><span class='py'>Wǒ méi qùguo Zhōngguó.</span></span><label class="rv blk"><input type="checkbox" class="rvc"><div class='meaning'>나는 중국에 가 본 적이 없다.</div></label></div></div></div><div class="gn-item"><div class="gn-title">의문사 怎么样 (zěnmeyàng, 어때?)</div><div class="gn-desc">성질이나 상황, 맛 등을 물을 때 문장 끝에 쓰는 의문사입니다.</div></div></details>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">웨이</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh"><span class="gram-word" data-title="정도부사 有点儿 (yǒudiǎnr, 약간)" data-desc="'有点儿(yǒudiǎnr) + 형용사' 형태로 맛이나 상태에 대한 주관적인 불만족을 표현합니다.">有点儿</span>辣，<span class="gram-word" data-title="접속사 不过 (búguò, 그러나/하지만)" data-desc="앞 문장의 내용을 가볍게 전환하거나 반전시킬 때 씁니다.">不过</span>很好吃。</span>
+                <span class="py">(Yǒudiǎnr là, búguò hěn hǎochī.)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">약간 매워, 하지만 아주 맛있어.</div></label>
+              <details class="gn"><summary>문법 설명 보기 (2)</summary><div class="gn-item"><div class="gn-title">정도부사 有点儿 (yǒudiǎnr, 약간)</div><div class="gn-desc">'有点儿(yǒudiǎnr) + 형용사' 형태로 맛이나 상태에 대한 주관적인 불만족을 표현합니다.</div></div><div class="gn-item"><div class="gn-title">접속사 不过 (búguò, 그러나/하지만)</div><div class="gn-desc">앞 문장의 내용을 가볍게 전환하거나 반전시킬 때 씁니다.</div></div></details>
+            </div>
+          </div>
+
+          <div class="line">
+            <span class="speaker-badge">희망</span>
+          <button type="button" class="spk" aria-label="중국어 발음 듣기">🔊</button>
+            <div class="line-text">
+              <div>
+                <span class="zh"><span class="gram-word" data-title="没事儿 (méi shìr, 괜찮아)" data-desc="'괜찮아, 별일 아니야'라는 뜻의 일상 회화 표현입니다.">没事儿</span>！我不怕辣。</span>
+                <span class="py">(Méi shìr! Wǒ bú pà là.)</span>
+              </div>
+              <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">괜찮아! 나는 매운 것을 무서워하지 않아.</div></label>
+              <details class="gn"><summary>문법 설명 보기 (1)</summary><div class="gn-item"><div class="gn-title">没事儿 (méi shìr, 괜찮아)</div><div class="gn-desc">'괜찮아, 별일 아니야'라는 뜻의 일상 회화 표현입니다.</div></div></details>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>핵심 정리</h3>
+      <div class="summary-grid">
+        <!-- 1. 음식 카테고리별 묶음 -->
+        <div class="summary-box">
+          <div class="box-head">
+            <span>1. 종류별로 묶어 보는 음식 · 음료 어휘</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="box-body">
+            <div class="food-category-grid">
+              <div class="food-group">
+                <div class="food-group-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M8 6h8l-1 14H9L8 6z"/><path d="M12 6l2-3"/></svg>
+                  음료류
+                </div>
+                <div class="food-item">
+                  <span><span class="zh">可乐</span> <span class="py">(kělè)</span><button type="button" class="spk3" data-say="可乐" aria-label="발음 듣기">🔊</button></span>
+                  <label class="rv"><input type="checkbox" class="rvc"><span class="meaning">콜라</span></label>
+                </div>
+                <div class="food-item">
+                  <span><span class="zh">咖啡</span> <span class="py">(kāfēi)</span><button type="button" class="spk3" data-say="咖啡" aria-label="발음 듣기">🔊</button></span>
+                  <label class="rv"><input type="checkbox" class="rvc"><span class="meaning">커피</span></label>
+                </div>
+                <div class="food-item">
+                  <span><span class="zh">茶</span> <span class="py">(chá)</span><button type="button" class="spk3" data-say="茶" aria-label="발음 듣기">🔊</button></span>
+                  <label class="rv"><input type="checkbox" class="rvc"><span class="meaning">차</span></label>
+                </div>
+              </div>
+
+              <div class="food-group">
+                <div class="food-group-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M4 12h16a8 8 0 0 1-16 0z"/></svg>
+                  식사 · 면 · 만두류
+                </div>
+                <div class="food-item">
+                  <span><span class="zh">米饭</span> <span class="py">(mǐfàn)</span><button type="button" class="spk3" data-say="米饭" aria-label="발음 듣기">🔊</button></span>
+                  <label class="rv"><input type="checkbox" class="rvc"><span class="meaning">쌀밥</span></label>
+                </div>
+                <div class="food-item">
+                  <span><span class="zh">牛肉面</span> <span class="py">(niúròumiàn)</span><button type="button" class="spk3" data-say="牛肉面" aria-label="발음 듣기">🔊</button></span>
+                  <label class="rv"><input type="checkbox" class="rvc"><span class="meaning">우육면</span></label>
+                </div>
+                <div class="food-item">
+                  <span><span class="zh">饺子</span> <span class="py">(jiǎozi)</span><button type="button" class="spk3" data-say="饺子" aria-label="발음 듣기">🔊</button></span>
+                  <label class="rv"><input type="checkbox" class="rvc"><span class="meaning">만두</span></label>
+                </div>
+                <div class="food-item">
+                  <span><span class="zh">包子</span> <span class="py">(bāozi)</span><button type="button" class="spk3" data-say="包子" aria-label="발음 듣기">🔊</button></span>
+                  <label class="rv"><input type="checkbox" class="rvc"><span class="meaning">빠오즈</span></label>
+                </div>
+              </div>
+
+              <div class="food-group">
+                <div class="food-group-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><rect x="5" y="10" width="14" height="7" rx="3"/><path d="M3 12h2M19 12h2"/></svg>
+                  대표 요리류
+                </div>
+                <div class="food-item">
+                  <span><span class="zh">烤鸭</span> <span class="py">(kǎoyā)</span><button type="button" class="spk3" data-say="烤鸭" aria-label="발음 듣기">🔊</button></span>
+                  <label class="rv"><input type="checkbox" class="rvc"><span class="meaning">오리구이</span></label>
+                </div>
+                <div class="food-item">
+                  <span><span class="zh">火锅</span> <span class="py">(huǒguō)</span><button type="button" class="spk3" data-say="火锅" aria-label="발음 듣기">🔊</button></span>
+                  <label class="rv"><input type="checkbox" class="rvc"><span class="meaning">훠궈</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 양사 카드 -->
+        <div class="summary-box">
+          <div class="box-head">
+            <span>2. 음식별 양사 정리</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="box-body">
+            <div class="grid-4">
+              <label class="measure-card mq">
+                <input type="checkbox" class="mqc">
+                <button type="button" class="spk2" aria-label="예문 발음 듣기">🔊</button>
+                <span class="chip-zh mw">碗</span>
+                <span class="chip-py"><span class="mw">wǎn</span> · 그릇</span>
+                <div class="measure-inner-box">
+                  <div class="zh" style="font-size:0.98rem;">一<span class="mw">碗</span>牛肉面</div>
+                  <div class="py" style="font-size:0.84rem;">yì <span class="mw">wǎn</span> niúròumiàn</div>
+                  <div class="meaning" style="font-size:0.82rem;">우육면 한 그릇</div>
+                </div>
+              </label>
+
+              <label class="measure-card mq">
+                <input type="checkbox" class="mqc">
+                <button type="button" class="spk2" aria-label="예문 발음 듣기">🔊</button>
+                <span class="chip-zh mw">只</span>
+                <span class="chip-py"><span class="mw">zhī</span> · 마리</span>
+                <div class="measure-inner-box">
+                  <div class="zh" style="font-size:0.98rem;">一<span class="mw">只</span>烤鸭</div>
+                  <div class="py" style="font-size:0.84rem;">yì <span class="mw">zhī</span> kǎoyā</div>
+                  <div class="meaning" style="font-size:0.82rem;">오리구이 한 마리</div>
+                </div>
+              </label>
+
+              <label class="measure-card mq">
+                <input type="checkbox" class="mqc">
+                <button type="button" class="spk2" aria-label="예문 발음 듣기">🔊</button>
+                <span class="chip-zh mw">杯</span>
+                <span class="chip-py"><span class="mw">bēi</span> · 잔, 컵</span>
+                <div class="measure-inner-box">
+                  <div class="zh" style="font-size:0.98rem;">三<span class="mw">杯</span>可乐</div>
+                  <div class="py" style="font-size:0.84rem;">sān <span class="mw">bēi</span> kělè</div>
+                  <div class="meaning" style="font-size:0.82rem;">콜라 세 잔</div>
+                </div>
+              </label>
+
+              <label class="measure-card mq">
+                <input type="checkbox" class="mqc">
+                <button type="button" class="spk2" aria-label="예문 발음 듣기">🔊</button>
+                <span class="chip-zh mw">个</span>
+                <span class="chip-py"><span class="mw">ge</span> · 개 (경성)</span>
+                <div class="measure-inner-box">
+                  <div class="zh" style="font-size:0.98rem;">两<span class="mw">个</span>包子</div>
+                  <div class="py" style="font-size:0.84rem;">liǎng <span class="mw">ge</span> bāozi</div>
+                  <div class="meaning" style="font-size:0.82rem;">빠오즈 두 개</div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        
+
+        <!-- 오미 -->
+        <div class="summary-box">
+          <div class="box-head">
+            <span>3. 맛 표현</span>
+            <span class="star-badge">★</span>
+          </div>
+          <div class="box-body">
+            <div class="grid-5">
+              <div class="chip"><span class="chip-zh">酸</span><span class="chip-py">suān</span><button type="button" class="spk3" data-say="酸" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">시다</span></label></div>
+              <div class="chip"><span class="chip-zh">甜</span><span class="chip-py">tián</span><button type="button" class="spk3" data-say="甜" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">달다</span></label></div>
+              <div class="chip"><span class="chip-zh">苦</span><span class="chip-py">kǔ</span><button type="button" class="spk3" data-say="苦" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">쓰다</span></label></div>
+              <div class="chip"><span class="chip-zh">辣</span><span class="chip-py">là</span><button type="button" class="spk3" data-say="辣" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">맵다</span></label></div>
+              <div class="chip"><span class="chip-zh">咸</span><span class="chip-py">xián</span><button type="button" class="spk3" data-say="咸" aria-label="발음 듣기">🔊</button><label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">짜다</span></label></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 교과서에 나온 중국의 식사 문화 -->
+        <div class="summary-box">
+          <div class="box-head">
+            <span>4. 문화 — 식사 문화 (교과서 p. 90 정리)</span>
+          </div>
+          <div class="box-body">
+            <ul class="clean-list">
+              <li>나무나 상아 소재의 긴 젓가락을 사용하고, 짧고 움푹한 숟가락은 국물을 떠먹을 때 사용한다.</li>
+              <li>식사할 때 주로 밥그릇을 한 손으로 받쳐 들고 먹으며, 젓가락으로 그릇을 두드리거나 음식에 꽂지 않는다.</li>
+              <li>평소 따뜻한 차(<span class="zh">茶</span> <span class="py">chá</span>)를 즐겨 마시며, 식당에서도 찬물 대신 따뜻한 차를 제공한다.</li>
+              <li>원형 식탁의 돌림판 위에 음식을 놓고 돌려 가며 공용 수저로 각자 그릇에 덜어 먹는다.</li>
+              <li>초대를 받으면 음식을 약간 남기기도 하는데, 다 먹으면 주인이 준비한 음식이 부족했다고 생각하기 때문이다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hint-text"></div>
+  </div>
+<script>
+(function () {
+  var synth = window.speechSynthesis, voice = null;
+  function pick() {
+    if (!synth) return;
+    var v = synth.getVoices();
+    voice = v.filter(function (x) { return /^zh[-_]CN/i.test(x.lang); })[0] ||
+            v.filter(function (x) { return /^zh/i.test(x.lang); })[0] || null;
+  }
+  if (synth) { pick(); synth.onvoiceschanged = pick; }
+  // 양사 카드 밖의 한자 칩은 탭하면 발음
+  document.querySelectorAll('.chip-zh').forEach(function (c) {
+    if (!c.closest('.mq')) c.classList.add('sp');
+  });
+  function say(btn, text) {
+    if (!synth) { btn.title = '이 브라우저는 음성 재생을 지원하지 않습니다'; return; }
+    synth.cancel();
+    document.querySelectorAll('.spk.on, .spk2.on, .spk3.on, .chip-zh.on').forEach(function (x) { x.classList.remove('on'); });
+    text = text.replace(/[·・]/g, ',').replace(/\s+/g, '');
+    if (!text) return;
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN'; u.rate = 0.85;
+    if (voice) u.voice = voice;
+    btn.classList.add('on');
+    u.onend = u.onerror = function () { btn.classList.remove('on'); };
+    synth.speak(u);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t.closest) return;
+    var b = t.closest('.spk');
+    if (b) {
+      var zs = b.closest('.line').querySelectorAll('.line-text > div:first-child .zh');
+      say(b, Array.prototype.map.call(zs, function (z) { return z.textContent; }).join(''));
+      return;
+    }
+    b = t.closest('.spk2');
+    if (b) {
+      e.preventDefault();
+      var z = b.closest('.mq').querySelector('.measure-inner-box .zh');
+      say(b, z ? z.textContent : '');
+      return;
+    }
+    b = t.closest('.spk3');
+    if (b) { e.preventDefault(); say(b, b.getAttribute('data-say')); return; }
+    b = t.closest('.chip-zh.sp');
+    if (b) say(b, b.textContent);
+  });
+})();
+</script>
+</body>
+</html>
