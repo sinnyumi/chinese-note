@@ -1200,6 +1200,9 @@
     .chip > .spk3, .tree-node > .spk3, .clock-card > .spk3, .timeline-card > .spk3 { position: absolute; top: 3px; right: 3px; margin: 0; }
     .spk3:hover { border-color: var(--primary); background: var(--primary-soft); }
     .spk3.on { background: var(--primary); border-color: var(--primary); }
+    /* 명절 영상 링크 */
+    .yt-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding: 4px 11px; border-radius: 999px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 0.84rem; font-weight: 700; text-decoration: none; }
+    .yt-link:hover { background: #fee2e2; }
     label.mq { position: relative; }
     .spk2 { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid #cbd5e1; background: #ffffff; font-size: 0.72rem; line-height: 1; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .spk2.on { background: var(--primary); border-color: var(--primary); }
@@ -1557,7 +1560,7 @@
                   <div class="ruby-stack">
                     <span class="zh">朋友</span>
                     <span class="py">péngyou</span>
-                  </div>
+                  </div><button type="button" class="spk3" data-say="朋友" aria-label="발음 듣기">🔊</button>
                   <label class="rv"><input type="checkbox" class="rvc"><span class="chip-kr">친구</span></label>
                 </div>
               </div>
@@ -1597,12 +1600,12 @@
           </div>
           <div class="box-body">
             <div style="text-align:center;margin-bottom:12px;">
-              <div class="zh" style="font-size:1.25rem;">大田生活科学高中</div>
+              <div class="zh" style="font-size:1.25rem;">大田生活科学高中<button type="button" class="spk3" data-say="大田生活科学高中" aria-label="발음 듣기">🔊</button></div>
               <div class="py">Dàtián Shēnghuó Kēxué Gāozhōng</div>
               <label class="rv blk"><input type="checkbox" class="rvc"><div class="meaning">대전생활과학고등학교</div></label>
             </div>
             <table class="mini-table ex-table" style="margin-top:10px;">
-              <tr><td style="width:58%;"><span class="zh">我上大田生活科学高中。</span><span class="py">Wǒ shàng Dàtián Shēnghuó Kēxué Gāozhōng.</span></td><td><label class="rv"><input type="checkbox" class="rvc"><span class="meaning">나는 대전생활과학고등학교에 다닌다.</span></label></td></tr>
+              <tr><td style="width:58%;"><span class="zh">我上大田生活科学高中。</span><span class="py">Wǒ shàng Dàtián Shēnghuó Kēxué Gāozhōng.</span><button type="button" class="spk3" data-say="我上大田生活科学高中。" aria-label="발음 듣기">🔊</button></td><td><label class="rv"><input type="checkbox" class="rvc"><span class="meaning">나는 대전생활과학고등학교에 다닌다.</span></label></td></tr>
               </table>
           </div>
         </div>
@@ -1983,6 +1986,8 @@
                 <div class="culture-desc">
                   <strong>유래:</strong> 굴원을 추모하기 위해 시작되었으며 용선 경기를 한다.
                   <div class="culture-point">· 먹는 음식: 대나무 잎에 싼 찹쌀밥(<span class="ruby-stack"><span class="zh">粽子</span><span class="py">zòngzi</span></span>)</div>
+                
+                <div><a class="yt-link" href="https://youtu.be/MUk7fq_8qmA" target="_blank" rel="noopener noreferrer">▶ 단오절 영상 보기</a></div>
                 </div>
               </div>
 
@@ -1997,6 +2002,8 @@
                 <div class="culture-desc">
                   <strong>유래:</strong> 선단을 먹고 달로 올라간 <strong>항아</strong> 전설이 전해지며, 달구경을 한다.
                   <div class="culture-point">· 먹는 음식: 보름달 모양의 월병(<span class="ruby-stack"><span class="zh">月饼</span><span class="py">yuèbǐng</span></span>)</div>
+                
+                <div><a class="yt-link" href="https://youtu.be/lQlOOiLAjWU" target="_blank" rel="noopener noreferrer">▶ 중추절 영상 보기</a></div>
                 </div>
               </div>
 
